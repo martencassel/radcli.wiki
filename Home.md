@@ -271,6 +271,13 @@ enroll.set_computer_name("test")
 enroll.set_computer_password("password")
 enroll.join()
 
+enroll = Adcli::AdEnroll.new(adconn)
+enroll.set_computer_name("test")
+enroll.set_computer_password("newpass")
+enroll.password()
 
+enroll = Adcli::AdEnroll.new(adconn)
+enroll.set_computer_name("server")
+enroll.delete()
 ```
 
