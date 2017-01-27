@@ -265,5 +265,12 @@ adconn.set_domain_realm("EXAMPLE.COM")
 adconn.set_domain_controller("dc.example.com")
 adconn.set_login_ccache_name("")
 res = adconn.connect
+
+enroll = Adcli::AdEnroll.new(adconn)
+enroll.set_computer_name("test")
+enroll.set_computer_password("password")
+enroll.join()
+
+
 ```
 
