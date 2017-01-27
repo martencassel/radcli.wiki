@@ -48,9 +48,10 @@ krb5_cc_close(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf5745d770, 0x7fcf58c03110)   
 
 ## Adcli function calls
 ```
- krb5_set_password_using_ccache (library/adenroll.c:834)
-   set_password_with_user_creds (library/adenroll.c:947)
-     set_computer_password (library/adenroll.c:947)
-       enroll_join_or_update_tasks (library/adenroll.c:1638)
-       adcli_enroll_password (library/adenroll.c:1858)
+C symbol: krb5_cc_default
+
+  File     Function                Line
+0 adconn.c prep_kerberos_and_kinit  658 code = krb5_cc_default (conn->k5, &conn->ccache);
+1 krb5.h   krb5_is_thread_safe     1736 krb5_error_code KRB5_CALLCONV krb5_cc_default
+
 ```
