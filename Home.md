@@ -69,3 +69,12 @@ rmdir("/tmp/adcli-krb5-ge93IX")                                                 
 [marten@radcli radcli]$ 
 
 ```
+
+## Adcli function calls
+```
+ krb5_set_password_using_ccache (library/adenroll.c:834,)
+   set_password_with_user_creds (library/adenroll.c:947)
+     set_computer_password (library/adenroll.c:947)
+       enroll_join_or_update_tasks (library/adenroll.c:1638)
+       adcli_enroll_password (library/adenroll.c:1858)
+```
