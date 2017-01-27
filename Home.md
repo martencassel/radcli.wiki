@@ -229,16 +229,14 @@ Functions calling this function: kinit_with_user_credentials
   File     Function                Line
 0 adconn.c prep_kerberos_and_kinit 718 res = kinit_with_user_credentials (conn, ccache);
 
-```
-
 
 # Hypothesis
 
+```
 Set login_ccache_name to "" using adcli_conn_set_login_ccache_name.
 Implement set_login_ccache_name in radcli.
-
 ...
-```
+
 ## Test
 
 ```
