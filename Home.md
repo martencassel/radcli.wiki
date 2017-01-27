@@ -236,10 +236,12 @@ Implement set_login_ccache_name in radcli.
 
 ## Test
 
-### Kinit using rkerberos
 ```
 kdestroy
+```
 
+```
+# Kinit using rkerberos
 require "rkerberos"
 principal = "Administrator"
 keytab="/tmp/realm_ad.keytab"
@@ -247,14 +249,6 @@ krb5 = Kerberos::Krb5.new
 ccache = Kerberos::Krb5::CredentialsCache.new
 krb5.get_init_creds_keytab principal, keytab, nil, ccache
 
-
-```
-
-### Kinit using kerberos MIT kinit
-```
-kdestroy 
-kinit Administrator@EXAMPLE.COM -k -t realm_ad.keytab
-klist
 
 
 require 'radcli'
