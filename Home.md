@@ -133,6 +133,31 @@ irb(main):008:0>
 ```
 
 ```
+C symbol: login_ccache_name
+
+  File     Function                         Line
+0 adconn.c <global>                           55 char *login_ccache_name;
+1 adconn.c ensure_user_password              269 if (conn->login_ccache_name != NULL ||
+2 adconn.c prep_kerberos_and_kinit           645 if (conn->login_ccache_name != NULL) {
+3 adconn.c prep_kerberos_and_kinit           657 if (strcmp (conn->login_ccache_name, "") == 0) {
+4 adconn.c prep_kerberos_and_kinit           660 free (conn->login_ccache_name);
+5 adconn.c prep_kerberos_and_kinit           661 conn->login_ccache_name = NULL;
+6 adconn.c prep_kerberos_and_kinit           663 &conn->login_ccache_name);
+7 adconn.c prep_kerberos_and_kinit           668 code = krb5_cc_resolve (conn->k5, conn->login_ccache_name, &conn->ccache);
+8 adconn.c prep_kerberos_and_kinit           673 conn->login_ccache_name, krb5_get_error_message (NULL, code));
+9 adconn.c prep_kerberos_and_kinit           724 &conn->login_ccache_name);
+a adconn.c authenticate_to_directory        1001 assert (conn->login_ccache_name != NULL);
+b adconn.c authenticate_to_directory        1004 status = gss_krb5_ccache_name (&minor, conn->login_ccache_name, NULL);
+c adconn.c adcli_conn_get_login_ccache_name 1423 return conn->login_ccache_name;
+d adconn.c adcli_conn_set_login_ccache_name 1439 if (conn->login_ccache_name) {
+e adconn.c adcli_conn_set_login_ccache_name 1441 krb5_free_string (conn->k5, conn->login_ccache_name);
+f adconn.c adcli_conn_set_login_ccache_name 1443 free (conn->login_ccache_name);
+g adconn.c adcli_conn_set_login_ccache_name 1451 conn->login_ccache_name = newval;
+
+
+```
+
+```
 static adcli_result
 ensure_user_password (adcli_conn *conn)
 {
