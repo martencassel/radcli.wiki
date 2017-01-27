@@ -102,6 +102,21 @@ adcli_conn_connect (adcli_conn *conn)
 
 ```
 
+## prep_kerberos_and_kinit
+```
+...
+                   if (strcmp (conn->login_ccache_name, "") == 0) {
+                                code = krb5_cc_default (conn->k5, &conn->ccache);
+                                if (code == 0) {
+                                        free (conn->login_ccache_name);
+                                        conn->login_ccache_name = NULL;
+                                        code = krb5_cc_get_full_name (conn->k5, conn->ccache,
+                                                                      &conn->login_ccache_name);
+                                        conn->login_ccache_name_is_krb5 = 1;
+                                        return_unexpected_if_fail (code == 0);
+                                }
+...
+```
 ## Test
 
 ```
