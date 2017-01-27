@@ -117,6 +117,12 @@ adcli_conn_connect (adcli_conn *conn)
                                 }
 ...
 ```
+
+## hypothesis
+
+Set login_ccache_name to "" using adcli_conn_set_login_ccache_name.
+Implement set_login_ccache_name in radcli.
+
 ## Test
 
 ```
