@@ -131,3 +131,26 @@ irb(main):007:0> res = adconn.connect
 No admin password or credential cache specified=> #<Adcli::AdConn:0x0000000131b4f0>
 irb(main):008:0> 
 ```
+
+```
+static adcli_result
+ensure_user_password (adcli_conn *conn)
+{
+        if (conn->login_ccache_name != NULL ||
+            conn->user_password != NULL)
+                return ADCLI_SUCCESS;
+
+        if (conn->password_func) {
+                conn->user_password = (conn->password_func) (ADCLI_LOGIN_USER_ACCOUNT,
+                                                             conn->user_name, 0,
+                                                             conn->password_data);
+        }
+
+        if (conn->user_password == NULL) {
+                _adcli_err ("No admin password or credential cache specified");
+                return ADCLI_ERR_CREDENTIALS;
+        }
+
+        return ADCLI_SUCCESS;
+}
+```
