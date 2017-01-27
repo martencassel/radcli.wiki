@@ -231,7 +231,7 @@ Functions calling this function: kinit_with_user_credentials
 ```
 
 
-## hypothesis
+# Hypothesis
 
 Set login_ccache_name to "" using adcli_conn_set_login_ccache_name.
 Implement set_login_ccache_name in radcli.
