@@ -87,7 +87,7 @@ adcli_conn_connect (adcli_conn *conn)
                 return res;
 
         /* Login with admin credentials now, setup login ccache */
-        res = prep_kerberos_and_kinit (conn);
+        res = prep_kerberos_and_kinit (conn); <-----------------------------------------------
         if (res != ADCLI_SUCCESS)
                 return res;
 
