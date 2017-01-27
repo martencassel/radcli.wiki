@@ -1,6 +1,7 @@
 Welcome to the radcli wiki!
 
-Goal: Radcli supports authenticating with username/password. Figure out how to support authentication using a keytab and principal name.
+Goal: Radcli supports authenticating with username/password. 
+Study adcli and figure out how to authenticate using a keytab and a principalname.
  
 # Use a keytab and a principal name when authenticating 
 
