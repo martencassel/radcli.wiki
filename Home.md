@@ -240,6 +240,7 @@ Implement set_login_ccache_name in radcli.
 ```
 gem install rkerberos
 
+require "rkerberos"
 principal = "Administrator"
 keytab="/tmp/realm_ad.keytab"
 krb5 = Kerberos::Krb5.new
