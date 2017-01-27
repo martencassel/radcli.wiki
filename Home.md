@@ -238,7 +238,7 @@ Implement set_login_ccache_name in radcli.
 
 ### Kinit using rkerberos
 ```
-gem install rkerberos
+kdestroy
 
 require "rkerberos"
 principal = "Administrator"
