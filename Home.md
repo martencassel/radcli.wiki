@@ -26,4 +26,8 @@ Valid starting       Expires              Service principal
 
 ```
 
+```
+> adcli preset-computer server_temp -D example.com -U Administrator -C
+```
+
 # Heading 1
