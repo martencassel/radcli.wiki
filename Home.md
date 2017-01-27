@@ -37,9 +37,9 @@ Valid starting       Expires              Service principal
 computer-name: server_temp
 
 > grep "krb5_cc" preset_trace.ltrace 
-krb5_cc_default(0x7fcf58bfe490, 0x7fcf58bf0110, 1, 0)                                                           = 0
-krb5_cc_get_full_name(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf58bf0058, 0x7fcf58bfe8e0)                           = 0
-gss_krb5_ccache_name(0x7ffcabb30ee8, 0x7fcf58c030f0, 0, 0)                                                      = 0
+krb5_cc_default(0x7fcf58bfe490, 0x7fcf58bf0110, 1, 0)                                                           = 0   <-- prep_kerberos_and_kinit
+krb5_cc_get_full_name(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf58bf0058, 0x7fcf58bfe8e0)                           = 0 <-- prep_kerberos_and_kinit
+gss_krb5_ccache_name(0x7ffcabb30ee8, 0x7fcf58c030f0, 0, 0)                                                      = 0 <-- authenticate_to_directory
 gss_krb5_ccache_name(0x7ffcabb30ee8, 0, 0, 0)                                                                   = 0
 krb5_cc_close(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf5745d770, 0x7fcf58c03110)                                   = 0
 [marten@radcli radcli]$ 
@@ -47,6 +47,10 @@ krb5_cc_close(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf5745d770, 0x7fcf58c03110)   
 ```
 
 ## Adcli analysis
+```
+... prep_kerberos_and_kinit -> authenticate_to_directory -> ...
+   
+```
 ```
 adcli_conn_connect (adcli_conn *conn)
 {
