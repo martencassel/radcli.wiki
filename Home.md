@@ -154,3 +154,39 @@ ensure_user_password (adcli_conn *conn)
         return ADCLI_SUCCESS;
 }
 ```
+
+```
+static adcli_result
+kinit_with_user_credentials (adcli_conn *conn,
+                             krb5_ccache ccache)
+{
+        adcli_result res;
+        krb5_error_code code;
+        char *name;
+
+        /* Build out the admin principal name */
+        if (!conn->user_name) {
+                if (asprintf (&conn->user_name, "Administrator@%s", conn->domain_realm) < 0)
+                        return_unexpected_if_reached ();
+        } else if (strchr (conn->user_name, '@') == NULL) {
+                if (asprintf (&name, "%s@%s", conn->user_name, conn->domain_realm) < 0)
+                        return_unexpected_if_reached ();
+                free (conn->user_name);
+                conn->user_name = name;
+        }
+
+        res = ensure_user_password (conn);
+        if (res != ADCLI_SUCCESS)
+                return res;
+
+        code = _adcli_kinit_user_creds (conn, NULL, ccache, NULL);
+
+        if (code == 0) {
+                conn->login_type = ADCLI_LOGIN_USER_ACCOUNT;
+                _adcli_info ("Authenticated as user: %s", conn->user_name);
+                return ADCLI_SUCCESS;
+        }
+
+        return handle_kinit_krb5_code (conn, ADCLI_LOGIN_USER_ACCOUNT, conn->user_name, code);
+}
+```
