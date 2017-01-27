@@ -113,3 +113,21 @@ adconn.set_domain_realm("EXAMPLE.COM")
 adconn.set_domain_controller("dc.example.com")
 res = adconn.connect
 ```
+
+```
+[marten@radcli radcli]$ irb
+irb(main):001:0> require 'radcli'
+=> true
+irb(main):002:0> 
+irb(main):003:0* adconn = Adcli::AdConn.new("example.com")
+=> #<Adcli::AdConn:0x0000000131b4f0>
+irb(main):004:0> adconn.set_login_user("Administrator")
+=> #<Adcli::AdConn:0x0000000131b4f0>
+irb(main):005:0> adconn.set_domain_realm("EXAMPLE.COM")
+=> #<Adcli::AdConn:0x0000000131b4f0>
+irb(main):006:0> adconn.set_domain_controller("dc.example.com")
+=> #<Adcli::AdConn:0x0000000131b4f0>
+irb(main):007:0> res = adconn.connect
+No admin password or credential cache specified=> #<Adcli::AdConn:0x0000000131b4f0>
+irb(main):008:0> 
+```
