@@ -61,46 +61,44 @@ C symbol: user_password
 
 ```
 ```
-krb5_error_code
-_adcli_kinit_user_creds (adcli_conn *conn,
-                         const char *in_tkt_service,
-                         krb5_ccache ccache,
-                         krb5_creds *creds)
+adcli_conn_connect (adcli_conn *conn)
 {
-        krb5_get_init_creds_opt *opt;
-        krb5_principal principal;
-        krb5_error_code code;
-        krb5_context k5;
-        krb5_creds dummy;
+        adcli_result res = ADCLI_SUCCESS;
 
-        assert (conn != NULL);
+        return_unexpected_if_fail (conn != NULL);
 
-        k5 = adcli_conn_get_krb5_context (conn);
+        res = adcli_conn_discover (conn);
+        if (res != ADCLI_SUCCESS)
+                return res;
 
-        code = krb5_parse_name (k5, conn->user_name, &principal);
-        return_val_if_fail (code == 0, code);
+        /* - Connect to LDAP server */
+        res = connect_to_directory (conn);
+        if (res != ADCLI_SUCCESS)
+                return res;
 
-        code = krb5_get_init_creds_opt_alloc (k5, &opt);
-        return_val_if_fail (code == 0, code);
+        /* Guarantee consistency and communication with one dc */
+        res = setup_krb5_conf_snippet (conn);
+        if (res != ADCLI_SUCCESS)
+                return res;
 
-        if (ccache) {
-                code = krb5_get_init_creds_opt_set_out_ccache (k5, opt, ccache);
-                return_val_if_fail (code == 0, code);
-        }
+        return_unexpected_if_fail (conn->k5 == NULL);
+        res = _adcli_krb5_init_context (&conn->k5);
+        if (res != ADCLI_SUCCESS)
+                return res;
 
-        memset (&dummy, 0, sizeof (dummy));
-        if (!creds)
-                creds = &dummy;
+        /* Login with admin credentials now, setup login ccache */
+        res = prep_kerberos_and_kinit (conn);
+        if (res != ADCLI_SUCCESS)
+                return res;
 
-        code = krb5_get_init_creds_password (k5, creds, principal,
-                                             conn->user_password, null_prompter, NULL,
-                                             0, (char *)in_tkt_service, opt);
+        /* - And finally authenticate */
+        res = authenticate_to_directory (conn);
+        if (res != ADCLI_SUCCESS)
+                return res;
 
-        krb5_free_principal (k5, principal);
-        krb5_get_init_creds_opt_free (k5, opt);
-        krb5_free_cred_contents (k5, &dummy);
-
-        return code;
+        lookup_short_name (conn);
+        return ADCLI_SUCCESS;
 }
+
 
 ```
