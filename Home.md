@@ -117,12 +117,6 @@ adcli_conn_connect (adcli_conn *conn)
                                 }
 ...
 ```
-
-## hypothesis
-
-Set login_ccache_name to "" using adcli_conn_set_login_ccache_name.
-Implement set_login_ccache_name in radcli.
-
 ## Test
 
 ```
@@ -244,3 +238,9 @@ Functions calling this function: kinit_with_user_credentials
 0 adconn.c prep_kerberos_and_kinit 718 res = kinit_with_user_credentials (conn, ccache);
 
 ```
+
+
+## hypothesis
+
+Set login_ccache_name to "" using adcli_conn_set_login_ccache_name.
+Implement set_login_ccache_name in radcli.
