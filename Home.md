@@ -100,5 +100,14 @@ adcli_conn_connect (adcli_conn *conn)
         return ADCLI_SUCCESS;
 }
 
+```
 
+```
+require 'radcli'
+
+adconn = Adcli::AdConn.new("example.com")
+adconn.set_login_user("Administrator")
+adconn.set_domain_realm("EXAMPLE.COM")
+adconn.set_domain_controller("dc.example.com")
+res = adconn.connect
 ```
