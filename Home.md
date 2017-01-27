@@ -190,3 +190,11 @@ kinit_with_user_credentials (adcli_conn *conn,
         return handle_kinit_krb5_code (conn, ADCLI_LOGIN_USER_ACCOUNT, conn->user_name, code);
 }
 ```
+
+```
+Functions calling this function: kinit_with_user_credentials
+
+  File     Function                Line
+0 adconn.c prep_kerberos_and_kinit 718 res = kinit_with_user_credentials (conn, ccache);
+
+```
