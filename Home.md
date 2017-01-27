@@ -102,6 +102,8 @@ adcli_conn_connect (adcli_conn *conn)
 
 ```
 
+## Test
+
 ```
 require 'radcli'
 
