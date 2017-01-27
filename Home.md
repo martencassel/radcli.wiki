@@ -107,7 +107,6 @@ adcli_conn_connect (adcli_conn *conn)
                                         conn->login_ccache_name_is_krb5 = 1;
                                         return_unexpected_if_fail (code == 0);
                                 }
-...
 ```
 ## Test
 
@@ -232,10 +231,8 @@ Functions calling this function: kinit_with_user_credentials
 
 # Hypothesis
 
-```
 Set login_ccache_name to "" using adcli_conn_set_login_ccache_name.
 Implement set_login_ccache_name in radcli.
-...
 
 ## Test
 
@@ -244,6 +241,9 @@ Implement set_login_ccache_name in radcli.
 > kinit Administrator@EXAMPLE.COM -k -t realm_ad.keytab; 
 > klist
 ```
+
+```
+
 require 'radcli'
 
 adconn = Adcli::AdConn.new("example.com")
