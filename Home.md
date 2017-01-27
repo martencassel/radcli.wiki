@@ -227,7 +227,7 @@ Functions calling this function: kinit_with_user_credentials
 
   File     Function                Line
 0 adconn.c prep_kerberos_and_kinit 718 res = kinit_with_user_credentials (conn, ccache);
-
+```
 
 # Hypothesis
 
@@ -236,6 +236,20 @@ Implement set_login_ccache_name in radcli.
 
 ## Test
 
+### Kinit using rkerberos
+```
+gem install rkerberos
+
+principal = "Administrator"
+keytab="/tmp/realm_ad.keytab"
+krb5 = Kerberos::Krb5.new
+ccache = Kerberos::Krb5::CredentialsCache.new
+krb5.get_init_creds_keytab principal, keytab, nil, ccache
+
+
+```
+
+### Kinit using kerberos MIT kinit
 ```
 kdestroy 
 kinit Administrator@EXAMPLE.COM -k -t realm_ad.keytab
