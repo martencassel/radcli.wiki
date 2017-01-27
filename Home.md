@@ -26,8 +26,8 @@ Valid starting       Expires              Service principal
 
 ```
 
+# Preset a computer using the principal name and the credentials cache (-C option).
+
 ```
 > adcli preset-computer server_temp -D example.com -U Administrator -C
 ```
-
-# Heading 1
