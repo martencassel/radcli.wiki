@@ -48,6 +48,19 @@ krb5_cc_close(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf5745d770, 0x7fcf58c03110)   
 
 ## Adcli function calls
 ```
+C symbol: user_password
+
+  File     Function                     Line
+0 adconn.c <global>                       52 char *user_password;
+1 adconn.c ensure_user_password          270 conn->user_password != NULL)
+2 adconn.c ensure_user_password          274 conn->user_password = (conn->password_func) (ADCLI_LOGIN_USER_ACCOUNT,
+3 adconn.c ensure_user_password          279 if (conn->user_password == NULL) {
+4 adconn.c _adcli_kinit_user_creds       566 conn->user_password, null_prompter, NULL,
+5 adconn.c adcli_conn_get_user_password 1364 return conn->user_password;
+6 adconn.c adcli_conn_set_user_password 1372 _adcli_str_set (&conn->user_password, value);
+
+```
+```
 krb5_error_code
 _adcli_kinit_user_creds (adcli_conn *conn,
                          const char *in_tkt_service,
