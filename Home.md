@@ -48,10 +48,46 @@ krb5_cc_close(0x7fcf58bfe490, 0x7fcf58bfe8d0, 0x7fcf5745d770, 0x7fcf58c03110)   
 
 ## Adcli function calls
 ```
-C symbol: krb5_cc_default
+krb5_error_code
+_adcli_kinit_user_creds (adcli_conn *conn,
+                         const char *in_tkt_service,
+                         krb5_ccache ccache,
+                         krb5_creds *creds)
+{
+        krb5_get_init_creds_opt *opt;
+        krb5_principal principal;
+        krb5_error_code code;
+        krb5_context k5;
+        krb5_creds dummy;
 
-  File     Function                Line
-0 adconn.c prep_kerberos_and_kinit  658 code = krb5_cc_default (conn->k5, &conn->ccache);
-1 krb5.h   krb5_is_thread_safe     1736 krb5_error_code KRB5_CALLCONV krb5_cc_default
+        assert (conn != NULL);
+
+        k5 = adcli_conn_get_krb5_context (conn);
+
+        code = krb5_parse_name (k5, conn->user_name, &principal);
+        return_val_if_fail (code == 0, code);
+
+        code = krb5_get_init_creds_opt_alloc (k5, &opt);
+        return_val_if_fail (code == 0, code);
+
+        if (ccache) {
+                code = krb5_get_init_creds_opt_set_out_ccache (k5, opt, ccache);
+                return_val_if_fail (code == 0, code);
+        }
+
+        memset (&dummy, 0, sizeof (dummy));
+        if (!creds)
+                creds = &dummy;
+
+        code = krb5_get_init_creds_password (k5, creds, principal,
+                                             conn->user_password, null_prompter, NULL,
+                                             0, (char *)in_tkt_service, opt);
+
+        krb5_free_principal (k5, principal);
+        krb5_get_init_creds_opt_free (k5, opt);
+        krb5_free_cred_contents (k5, &dummy);
+
+        return code;
+}
 
 ```
