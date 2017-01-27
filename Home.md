@@ -237,12 +237,10 @@ Implement set_login_ccache_name in radcli.
 ## Test
 
 ```
-> kdestroy
-> kinit Administrator@EXAMPLE.COM -k -t realm_ad.keytab; 
-> klist
-```
+kdestroy 
+kinit Administrator@EXAMPLE.COM -k -t realm_ad.keytab
+klist
 
-```
 
 require 'radcli'
 
