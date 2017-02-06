@@ -38,3 +38,9 @@ adcli_conn * adcli_conn_new (const char *domain_name)
 ```
 
 # enroll = Adcli::AdEnroll.new(adconn)
+
+# enroll.join()
+
+# enroll.password()
+
+# enroll.delete()
