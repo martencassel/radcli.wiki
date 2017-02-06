@@ -1,5 +1,6 @@
 ```
-** If adcli_conn_connect succeeds then it will return return code ADCLI_SUCCESS. Otherwise an error code.
+# adcli_conn_connect:
+## If adcli_conn_connect succeeds then it will return return code ADCLI_SUCCESS. Otherwise an error code.
 
 result = adcli_conn_connect
 throw exception if result != ADCLI_SUCCESS
