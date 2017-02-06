@@ -18,6 +18,8 @@ if(adcli_error)
 
 ```
 
+# adcli_conn_new:
+
 ```
 require 'radcli'
 adconn = Adcli::AdConn.new("example.com")
