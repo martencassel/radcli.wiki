@@ -1,3 +1,7 @@
+```
+result = adcli_conn_connect
+throw exception if result != ADCLI_SUCCESS
+```
 
 ```
 require 'radcli'
