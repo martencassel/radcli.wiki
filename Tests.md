@@ -1,4 +1,10 @@
 # adcli_conn_connect:
+
+-- Cannot connect to domain controller
+-- Cannot authenticate
+--    Cannot login using username and/or password
+--    Cannot login using credentials cache
+
 ## If adcli_conn_connect succeeds then it will return return code ADCLI_SUCCESS. Otherwise an error code.
 ```
 
