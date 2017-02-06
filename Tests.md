@@ -41,6 +41,7 @@ adcli_conn * adcli_conn_new (const char *domain_name)
 
 # enroll.join()
 
+```
 result = adcli_enroll_join
 throw exception if result != ADCLI_SUCCESS
 
@@ -53,9 +54,11 @@ adcli_error = adcli_enroll_join(...
 
 if(adcli_error)
     rb_raise(cAdCliException, "adcli_enroll_join: %s", adcli_get_last_error());
+```
 
 # enroll.password()
 
+```
 result = adcli_enroll_password
 throw exception if result != ADCLI_SUCCESS
 
@@ -68,9 +71,11 @@ adcli_error = adcli_enroll_password(...
 
 if(adcli_error)
     rb_raise(cAdCliException, "adcli_enroll_password: %s", adcli_get_last_error());
+```
 
 # enroll.delete()
 
+```
 result = adcli_enroll_delete
 throw exception if result != ADCLI_SUCCESS
 
@@ -83,3 +88,4 @@ adcli_error = adcli_enroll_delete(...
 
 if(adcli_error)
     rb_raise(cAdCliException, "adcli_enroll_delete: %s", adcli_get_last_error());
+```
