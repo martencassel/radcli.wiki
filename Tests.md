@@ -1,6 +1,11 @@
 ```
 result = adcli_conn_connect
 throw exception if result != ADCLI_SUCCESS
+
+VALUE cAdCliException;
+...
+rb_raise(cAdCliException, "adcli_conn_connect: %s", adcli_get_last_error());
+
 ```
 
 ```
