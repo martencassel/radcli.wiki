@@ -6,6 +6,13 @@ VALUE cAdCliException;
 ...
 rb_raise(cAdCliException, "adcli_conn_connect: %s", adcli_get_last_error());
 
+
+adcli_error = adcli_conn_connect(... 
+
+if(adcli_error)
+    rb_raise(cAdCliException, "adcli_conn_connect: %s", adcli_get_last_error());
+
+
 ```
 
 ```
