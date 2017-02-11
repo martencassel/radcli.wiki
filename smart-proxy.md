@@ -15,3 +15,11 @@ gem install radcli
 yum -y install augeas-devel libvirt-devel
 bundle
 ```
+
+# Test
+```
+rake test
+```
+
+# Start
+
