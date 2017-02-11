@@ -12,6 +12,7 @@ gem install radcli
 ```
 
 ```
+yum -y install ruby
 yum -y install augeas-devel libvirt-devel
 bundle
 ```
