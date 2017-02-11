@@ -1,1 +1,13 @@
 #Setup smart-proxy development
+
+```
+git clone https://github.com/martencassel/smart-proxy
+cd smart-proxy
+git branch -a
+git checkout 4917_ad_realmprovider
+```
+
+```
+gem install radcli
+yum -y install augeas-devel libvirt-devel
+```
