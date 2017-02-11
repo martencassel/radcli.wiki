@@ -42,3 +42,9 @@ settings.yml
 ```
 mkdir -p /var/log/foreman-proxy
 ```
+
+```
+class Foo
+  include ::Proxy::Log
+  logger.info("Foobar '#{var}'")
+```
