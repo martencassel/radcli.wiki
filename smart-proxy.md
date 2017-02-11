@@ -30,4 +30,10 @@ ruby ./bin/smart-proxy
 
 ```
 Do basic setup of proxy server at config/settings.yml
+settings.yml
+```
+:bind_host: '*'
+:log_file: /var/log/foreman-proxy/proxy.log
+```
+
 ```
