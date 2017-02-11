@@ -28,3 +28,6 @@ cd /home/marten/smart-proxy
 ruby ./bin/smart-proxy
 ```
 
+```
+Setup settings.yml
+```
