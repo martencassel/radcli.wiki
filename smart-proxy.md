@@ -37,3 +37,7 @@ settings.yml
 :bind_host: '*'
 :log_file: /var/log/foreman-proxy/proxy.log
 ```
+
+```
+mkdir -p /var/log/foreman-proxy
+```
