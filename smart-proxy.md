@@ -9,5 +9,9 @@ git checkout 4917_ad_realmprovider
 
 ```
 gem install radcli
+```
+
+```
 yum -y install augeas-devel libvirt-devel
+bundle
 ```
