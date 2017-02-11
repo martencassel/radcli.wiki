@@ -29,5 +29,5 @@ ruby ./bin/smart-proxy
 ```
 
 ```
-Setup settings.yml
+Do basic setup of proxy server at config/settings.yml
 ```
