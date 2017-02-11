@@ -35,6 +35,7 @@ settings.yml
 # settings.yml
 ```
 :bind_host: '*'
+:http_port: 8000
 :log_file: /var/log/foreman-proxy/proxy.log
 ```
 
