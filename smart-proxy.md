@@ -23,4 +23,8 @@ rake test
 ```
 
 # Start
+```
+cd /home/marten/smart-proxy
+ruby ./bin/smart-proxy
+```
 
