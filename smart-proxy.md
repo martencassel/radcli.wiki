@@ -1,4 +1,4 @@
-#Setup smart-proxy development
+#Setup
 
 ```
 git clone https://github.com/martencassel/smart-proxy
