@@ -66,4 +66,10 @@ kinit Administrator@EXAMPLE.COM -k -t /etc/ad.keytab
 curl  -H "Accept: application/json"  http://localhost:8000/features
 curl  -H "Accept: application/json"  http://localhost:8000/version
 ```
+
+```
+curl -d 'hostname=host.example.com' http://localhost:8000/realm/EXAMPLE.COM
+curl -d 'hostname=host.example.com&rebuild=true' http://localhost:8000/realm/EXAMPLE.COM
+curl -XDELETE http://localhost:8000/realm/host.example.com
+
 ```
