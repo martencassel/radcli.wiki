@@ -62,9 +62,17 @@ chown marten.marten /etc/foreman-proxy
 kinit Administrator@EXAMPLE.COM -k -t /etc/ad.keytab
 ```
 
+# Create new realm entry
 ```
 curl -d 'hostname=host.example.com' http://localhost:8000/realm/EXAMPLE.COM
-curl -d 'hostname=host.example.com&rebuild=true' http://localhost:8000/realm/EXAMPLE.COM
-curl -XDELETE http://localhost:8000/realm/host.example.com
+```
 
+# Recreate realm entry (revokes keytab, etc)
+```
+curl -d 'hostname=host.example.com&rebuild=true' http://localhost:8000/realm/EXAMPLE.COM
+```
+
+# Deletes new realm entry	
+```
+curl -XDELETE http://localhost:8000/realm/host.example.com
 ```
