@@ -44,7 +44,16 @@ mkdir -p /var/log/foreman-proxy
 ```
 
 ```
-class Foo
-  include ::Proxy::Log
-  logger.info("Foobar '#{var}'")
+> ktutil
+  ktutil:  addent -password -p Administrator@EXAMPLE.COM -k 1 -e rc4-hmac
+  Password for Administrator@EXAMPLE.COM: [enter your password]
+  ktutil:  addent -password -p Administrator@EXAMPLE.COM -k 1 -e aes256-cts
+  Password for Administrator@EXAMPLE.COM: [enter your password]
+  ktutil:  wkt ad.keytab
+  ktutil:  quit
+```
+
+```
+mkdir /etc/foreman-proxy
+chown marten.marten /etc/foreman-proxy
 ```
