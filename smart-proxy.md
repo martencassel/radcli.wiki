@@ -74,5 +74,5 @@ curl -d 'hostname=host.example.com&rebuild=true' http://localhost:8000/realm/EXA
 
 ## Deletes new realm entry	
 ```
-curl -XDELETE http://localhost:8000/realm/host.example.com
+curl -XDELETE http://localhost:8000/realm/example.com/host.example.com
 ```
