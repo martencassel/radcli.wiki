@@ -61,3 +61,9 @@ chown marten.marten /etc/foreman-proxy
 ```
 kinit Administrator@EXAMPLE.COM -k -t /etc/ad.keytab
 ```
+
+```
+curl http://localhost:8000/features
+curl http://localhost:8000/version
+```
+```
