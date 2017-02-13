@@ -59,7 +59,7 @@ chown marten.marten /etc/foreman-proxy
 ```
 
 ```
-kinit Administrator@EXAMPLE.COM -k -t /etc/ad.keytab
+kinit Administrator@EXAMPLE.COM -k -t /etc/foreman-proxy/ad.keytab
 ```
 
 ## Create new realm entry
