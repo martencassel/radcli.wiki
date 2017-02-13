@@ -57,3 +57,7 @@ mkdir -p /var/log/foreman-proxy
 mkdir /etc/foreman-proxy
 chown marten.marten /etc/foreman-proxy
 ```
+
+```
+kinit Administrator@EXAMPLE.ORG -k -t /etc/ad.keytab
+```
