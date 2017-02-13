@@ -63,7 +63,7 @@ kinit Administrator@EXAMPLE.COM -k -t /etc/ad.keytab
 ```
 
 ```
-curl http://localhost:8000/features
-curl http://localhost:8000/version
+curl  -H "Accept: application/json"  http://localhost:8000/features
+curl  -H "Accept: application/json"  http://localhost:8000/version
 ```
 ```
